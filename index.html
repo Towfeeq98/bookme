@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bookme – Reserve a venue for your group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f9;--surface:#fff;--ink:#14213d;--muted:#4f5b72;--line:#d6dce8;
+  --accent:#fca311;--accent-ink:#14213d;--teal:#0f766e;--focus:#1d4ed8;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d1526;--surface:#16213a;--ink:#eef2f9;--muted:#a9b4c9;--line:#2a3857;--teal:#4fd1c5;--focus:#8ab4ff;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0d1526;--surface:#16213a;--ink:#eef2f9;--muted:#a9b4c9;--line:#2a3857;--teal:#4fd1c5;--focus:#8ab4ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hero{position:relative;background:#14213d;color:#fff;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(240px,38vw,380px);object-fit:cover}
+.hero .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1rem,4vw,3rem);background:linear-gradient(to top,rgba(10,16,32,.88),rgba(10,16,32,0) 70%)}
+.brand{font:800 1.1rem "Bricolage Grotesque",sans-serif;position:absolute;top:1rem;left:clamp(1rem,4vw,3rem);color:#fff}
+.brand b{color:var(--accent)}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;max-width:16ch}
+.hero p{margin:.6rem 0 0;max-width:46ch;color:#dbe3f2}
+main{max-width:1060px;margin:0 auto;padding:1.25rem}
+.filters{display:grid;gap:1rem;grid-template-columns:1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-top:-2.2rem;position:relative;box-shadow:0 8px 28px rgba(8,14,30,.18)}
+@media(min-width:720px){.filters{grid-template-columns:auto 1fr;align-items:end}}
+label,.lbl{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem}
+.stepper{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content}
+.stepper button{width:48px;border:0;background:var(--bg);color:var(--ink);font:600 1.4rem/1 Figtree,sans-serif;cursor:pointer}
+.stepper button:hover:not(:disabled){background:var(--accent);color:var(--accent-ink)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.note{margin-top:.5rem;font-size:.92rem;color:var(--teal);font-weight:600}
+.stepper output{display:flex;align-items:center;justify-content:center;width:130px;border-inline:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.2rem "Bricolage Grotesque",sans-serif;padding:.6rem 0}
+.text{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;padding:.8rem .9rem;min-height:50px}
+.status{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 .75rem;color:var(--muted)}
+.status strong{color:var(--ink)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cap{padding:1rem 1.1rem;color:#fff;display:flex;align-items:baseline;gap:.5rem}
+.cap b{font:800 2.4rem "Bricolage Grotesque",sans-serif;line-height:1}
+.body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.body h3{font-size:1.3rem}
+.meta{color:var(--muted);font-size:.95rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:.1rem .65rem;font-size:.82rem;color:var(--muted)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.7rem}
+.price{font-weight:600}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:.65rem 1.1rem;font:700 .95rem Figtree,sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:1.4rem;width:min(92vw,440px)}
+dialog::backdrop{background:rgba(8,14,30,.6)}
+dialog form{display:grid;gap:.85rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.4rem}
+.ok{text-align:center;display:grid;gap:.6rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem 2.5rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="brand">Book<b>me</b></span>
+  <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a banquet hall with round tables set under strung lights">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4e"/><stop offset="1" stop-color="#3a2f55"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="380" fill="url(#wall)"/>
+    <rect y="270" width="1200" height="110" fill="#241c3d"/>
+    <g fill="#0f1830" opacity=".7"><rect x="90" y="40" width="120" height="190" rx="60"/><rect x="330" y="40" width="120" height="190" rx="60"/><rect x="570" y="40" width="120" height="190" rx="60"/><rect x="810" y="40" width="120" height="190" rx="60"/><rect x="1050" y="40" width="120" height="190" rx="60"/></g>
+    <path d="M-20 40 Q150 110 300 50 T600 55 T900 50 T1220 45" fill="none" stroke="#5b5478" stroke-width="2"/>
+    <g fill="#ffd27a">
+      <circle cx="40" cy="64" r="7"/><circle cx="130" cy="86" r="7"/><circle cx="220" cy="92" r="7"/><circle cx="310" cy="64" r="7"/><circle cx="400" cy="52" r="7"/><circle cx="490" cy="70" r="7"/><circle cx="580" cy="76" r="7"/><circle cx="670" cy="68" r="7"/><circle cx="760" cy="56" r="7"/><circle cx="850" cy="66" r="7"/><circle cx="940" cy="72" r="7"/><circle cx="1030" cy="62" r="7"/><circle cx="1120" cy="52" r="7"/>
+    </g>
+    <g fill="url(#glow)"><circle cx="220" cy="92" r="46"/><circle cx="580" cy="76" r="46"/><circle cx="940" cy="72" r="46"/><circle cx="400" cy="52" r="38"/><circle cx="760" cy="56" r="38"/></g>
+    <g>
+      <g transform="translate(200 300)"><ellipse rx="110" ry="26" fill="#f6efe0"/><ellipse rx="110" ry="26" fill="none" stroke="#c9b98f" stroke-width="3"/><circle cx="-60" cy="-4" r="9" fill="#fca311"/><circle cx="0" cy="6" r="9" fill="#fca311"/><circle cx="60" cy="-4" r="9" fill="#fca311"/><rect x="-5" y="-26" width="10" height="20" fill="#e2d6b4"/><circle cy="-30" r="5" fill="#ffd27a"/></g>
+      <g transform="translate(600 318)"><ellipse rx="140" ry="32" fill="#f6efe0"/><ellipse rx="140" ry="32" fill="none" stroke="#c9b98f" stroke-width="3"/><circle cx="-80" cy="-6" r="10" fill="#0f766e"/><circle cx="-26" cy="8" r="10" fill="#0f766e"/><circle cx="30" cy="8" r="10" fill="#0f766e"/><circle cx="84" cy="-6" r="10" fill="#0f766e"/><rect x="-5" y="-32" width="10" height="24" fill="#e2d6b4"/><circle cy="-37" r="6" fill="#ffd27a"/></g>
+      <g transform="translate(1000 300)"><ellipse rx="110" ry="26" fill="#f6efe0"/><ellipse rx="110" ry="26" fill="none" stroke="#c9b98f" stroke-width="3"/><circle cx="-60" cy="-4" r="9" fill="#fca311"/><circle cx="0" cy="6" r="9" fill="#fca311"/><circle cx="60" cy="-4" r="9" fill="#fca311"/><rect x="-5" y="-26" width="10" height="20" fill="#e2d6b4"/><circle cy="-30" r="5" fill="#ffd27a"/></g>
+    </g>
+  </svg>
+  <div class="copy">
+    <h1>Find a venue that fits your whole group</h1>
+    <p>Set your guest count, search by location, and reserve in a minute.</p>
+  </div>
+</header>
+
+<main>
+  <section class="filters" aria-label="Filter venues">
+    <div>
+      <span class="lbl" id="gl">Number of guests</span>
+      <div class="stepper" role="group" aria-labelledby="gl">
+        <button type="button" id="minus" aria-label="Fewer guests">−</button>
+        <output id="guests" aria-labelledby="gl">0–50</output>
+        <button type="button" id="plus" aria-label="More guests">+</button>
+      </div>
+      <div class="note" id="note" role="status" hidden>All available venues will be displayed</div>
+    </div>
+    <div>
+      <label for="loc">Location (search by street or vendor name)</label>
+      <input class="text" id="loc" type="search" placeholder="Address, area or venue name" autocomplete="off">
+    </div>
+  </section>
+
+  <div class="status" aria-live="polite">
+    <span id="count"></span>
+    <span>Showing venues whose capacity falls in the selected range</span>
+  </div>
+  <section class="grid" id="grid"></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <form method="dialog" id="bookform">
+    <div><h2 id="dt">Reserve</h2><div class="meta" id="dsub"></div><div class="note" id="dslot"></div></div>
+    <div><label for="day">Days available for booking</label><select class="text" id="day" required></select></div>
+    <div class="row">
+      <div><label for="date">Date</label><input class="text" id="date" type="date" required></div>
+      <div><label for="time">Time slot</label><select class="text" id="time" required></select></div>
+    </div>
+    <div class="note" id="derr" role="alert" style="color:#dc2626;margin:0"></div>
+    <div><label for="name">Your name</label><input class="text" id="name" required autocomplete="name"></div>
+    <div><label for="email">Email</label><input class="text" id="email" type="email" required autocomplete="email"></div>
+    <div class="actions"><button type="button" class="btn ghost" id="cancel">Cancel</button><button class="btn" type="submit">Confirm reservation</button></div>
+  </form>
+  <div class="ok" id="ok" hidden>
+    <h2>You’re booked</h2>
+    <p id="okmsg"></p>
+    <div class="actions"><button type="button" class="btn" id="done">Done</button></div>
+  </div>
+</dialog>
+
+<footer>
+  <div id="src" role="status"></div>
+</footer>
+<script type="text/plain" id="csv">Vendor,Address,Capacity,Time_Slot,Charge/hour
+Meridian Events,"18 Harbour View Avenue, Singapore 098632",120,Mon-Sat 9am-6pm,109
+Meridian Events,"18 Harbour View Avenue, Singapore 098632",70,Mon-Sat 9am-1pm; 2pm-6pm,85
+Crescent Venue Group,"72 Orchard Link, Singapore 238842",150,Daily 9am-10pm,180
+Crescent Venue Group,"72 Orchard Link, Singapore 238842",80,Daily 9am-10pm,120
+Harbourlight Spaces,"35 Lakeside Crescent, Singapore 648315",480,Mon-Sun 9am-5pm,272
+Harbourlight Spaces,"35 Lakeside Crescent, Singapore 648315",100,Mon-Sun 9am-10pm,87
+Evergreen Venue Collective,"91 Garden View Road, Singapore 578426",180,Daily 8am-10pm,310
+Evergreen Venue Collective,"91 Garden View Road, Singapore 578426",100,Daily 8am-10pm,150
+Summit Function Spaces,"26 Marina Boulevard, Singapore 018987",120,Mon-Fri 9am-6pm,436
+Summit Function Spaces,"26 Marina Boulevard, Singapore 018987",80,Mon-Fri 9am-6pm,272
+Bluehaven Event Centre,"15 Marina Grove, Singapore 018945",200,Daily 8am-11pm,350
+Bluehaven Event Centre,"15 Marina Grove, Singapore 018945",80,Daily 8am-11pm,180
+Orchid Pavilion,"42 Garden Walk, Singapore 259876",150,Mon-Sun 9am-10pm,220
+Orchid Pavilion,"42 Garden Walk, Singapore 259876",60,Mon-Sun 9am-10pm,120
+Silverline Conference Hub,"88 Business Park Drive, Singapore 609432",250,Mon-Fri 8am-8pm,280
+Silverline Conference Hub,"88 Business Park Drive, Singapore 609432",100,Mon-Fri 8am-8pm,160
+Golden Gate Venues,"23 Riverside Road, Singapore 058392",180,Daily 10am-11pm,300
+Golden Gate Venues,"23 Riverside Road, Singapore 058392",90,Daily 10am-11pm,175
+Skyline Function Centre,"56 Central Boulevard, Singapore 018956",300,Mon-Sun 9am-10pm,450
+Skyline Function Centre,"56 Central Boulevard, Singapore 018956",120,Mon-Sun 9am-10pm,250
+Maplewood Event Spaces,"31 Woodland Avenue, Singapore 738456",100,Daily 8am-10pm,150
+Maplewood Event Spaces,"31 Woodland Avenue, Singapore 738456",60,Daily 8am-10pm,95
+Crystal Bay Convention Hall,"77 Bayfront Lane, Singapore 018963",500,Daily 8am-11pm,650
+Crystal Bay Convention Hall,"77 Bayfront Lane, Singapore 018963",200,Daily 8am-11pm,380
+Harmony Function Rooms,"19 Harmony Street, Singapore 428912",80,Mon-Sun 9am-9pm,130
+Harmony Function Rooms,"19 Harmony Street, Singapore 428912",50,Mon-Sun 9am-9pm,90
+Pinnacle Event Solutions,"64 Summit Road, Singapore 278654",250,Mon-Fri 9am-6pm,320
+Pinnacle Event Solutions,"64 Summit Road, Singapore 278654",100,Mon-Fri 9am-6pm,180
+Redwood Meeting Centre,"12 Innovation Drive, Singapore 609876",120,Mon-Fri 8am-7pm,170
+Redwood Meeting Centre,"12 Innovation Drive, Singapore 609876",60,Mon-Fri 8am-7pm,100
+Lotus Grand Hall,"45 Lotus Crescent, Singapore 579234",400,Daily 9am-11pm,550
+Lotus Grand Hall,"45 Lotus Crescent, Singapore 579234",150,Daily 9am-11pm,260
+Eastpoint Event Gallery,"28 Eastern Avenue, Singapore 458123",100,Daily 9am-10pm,160
+Eastpoint Event Gallery,"28 Eastern Avenue, Singapore 458123",50,Daily 9am-10pm,85
+Westgate Conference Centre,"91 Western Link, Singapore 628765",300,Mon-Sat 8am-8pm,380
+Westgate Conference Centre,"91 Western Link, Singapore 628765",120,Mon-Sat 8am-8pm,190
+Northstar Function Hall,"33 Northern Boulevard, Singapore 768321",180,Daily 9am-10pm,240
+Northstar Function Hall,"33 Northern Boulevard, Singapore 768321",80,Daily 9am-10pm,130
+Palm Grove Event Venue,"17 Palm Grove Road, Singapore 678912",150,Mon-Sun 8am-10pm,210
+Palm Grove Event Venue,"17 Palm Grove Road, Singapore 678912",60,Mon-Sun 8am-10pm,100
+The Grand Atrium,"82 Orchard Vista, Singapore 238765",350,Daily 9am-11pm,500
+The Grand Atrium,"82 Orchard Vista, Singapore 238765",120,Daily 9am-11pm,230
+Seaside Celebration Centre,"39 Coastal Road, Singapore 449876",200,Daily 10am-10pm,280
+Seaside Celebration Centre,"39 Coastal Road, Singapore 449876",80,Daily 10am-10pm,140
+Unity Community Spaces,"25 Unity Avenue, Singapore 569812",100,Mon-Sun 9am-9pm,110
+Unity Community Spaces,"25 Unity Avenue, Singapore 569812",50,Mon-Sun 9am-9pm,75
+Prestige Business Suites,"68 Corporate Drive, Singapore 048912",150,Mon-Fri 8am-8pm,250
+Prestige Business Suites,"68 Corporate Drive, Singapore 048912",70,Mon-Fri 8am-8pm,130
+Silver Oak Convention Centre,"14 Oakwood Road, Singapore 589123",400,Daily 8am-11pm,580
+Silver Oak Convention Centre,"14 Oakwood Road, Singapore 589123",180,Daily 8am-11pm,290
+Violet Crown Events,"51 Violet Street, Singapore 329876",120,Daily 9am-10pm,175
+Violet Crown Events,"51 Violet Street, Singapore 329876",50,Daily 9am-10pm,90
+Grand Horizon Venue,"90 Horizon Drive, Singapore 608765",300,Mon-Sun 8am-10pm,420
+Grand Horizon Venue,"90 Horizon Drive, Singapore 608765",100,Mon-Sun 8am-10pm,180
+Cedar Point Function Hall,"22 Cedar Avenue, Singapore 469812",180,Daily 9am-10pm,260
+Cedar Point Function Hall,"22 Cedar Avenue, Singapore 469812",80,Daily 9am-10pm,125
+Lakeside Banquet Centre,"37 Lakeview Road, Singapore 648912",250,Daily 10am-11pm,350
+Lakeside Banquet Centre,"37 Lakeview Road, Singapore 648912",120,Daily 10am-11pm,200
+Amber Hall Events,"16 Amber Crescent, Singapore 439876",100,Mon-Sun 9am-10pm,145
+Amber Hall Events,"16 Amber Crescent, Singapore 439876",50,Mon-Sun 9am-10pm,85
+Metropolitan Event Hub,"73 City Square Road, Singapore 218765",350,Daily 8am-11pm,480
+Metropolitan Event Hub,"73 City Square Road, Singapore 218765",150,Daily 8am-11pm,250
+Royal Orchid Convention Centre,"48 Orchid Boulevard, Singapore 259432",500,Daily 9am-11pm,700
+Royal Orchid Convention Centre,"48 Orchid Boulevard, Singapore 259432",200,Daily 9am-11pm,350
+Parkview Meeting Pavilion,"29 Parkview Lane, Singapore 589765",80,Mon-Fri 8am-7pm,120
+Parkview Meeting Pavilion,"29 Parkview Lane, Singapore 589765",50,Mon-Fri 8am-7pm,80
+Infinity Event Gallery,"65 Infinity Road, Singapore 609123",220,Daily 9am-10pm,310
+Infinity Event Gallery,"65 Infinity Road, Singapore 609123",100,Daily 9am-10pm,170
+Coral Bay Function Centre,"11 Coral Bay Drive, Singapore 429876",150,Daily 9am-10pm,220
+Coral Bay Function Centre,"11 Coral Bay Drive, Singapore 429876",60,Daily 9am-10pm,105
+Summerview Convention Hall,"84 Summit View Road, Singapore 678234",300,Daily 8am-10pm,400
+Summerview Convention Hall,"84 Summit View Road, Singapore 678234",120,Daily 8am-10pm,210
+</script>
+
+<script>
+let VENUES=[];
+const COL=["#14213d","#0f766e","#7a3b1d","#3f6212","#86198f","#374151","#b45309","#0369a1","#1e1b4b","#166534","#9a3412","#475569"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function csv(t){const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;
+    else if(c==","){r.push(f);f=""}
+    else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";if(r.some(x=>x.trim()))rows.push(r);r=[]}
+    else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows}
+function parse(t){const rows=csv(t.trim());if(!rows.length)return[];
+  const h=rows.shift().map(x=>x.toLowerCase().replace(/[^a-z]/g,""));
+  const [a,b,c,d,e]=["vendor","address","capacity","timeslot","chargehour"].map(k=>h.indexOf(k));
+  return rows.map(r=>{const n=(r[a]||"").trim();let k=0;for(const ch of n)k=(k*31+ch.charCodeAt(0))%997;
+    return{n,a:(r[b]||"").trim(),c:"",cap:parseInt(r[c],10),p:parseFloat(r[e]),t:[(r[d]||"").trim()].filter(Boolean),h:COL[k%COL.length]}})
+    .filter(v=>v.n&&v.cap>0).sort((x,y)=>x.cap-y.cap||x.n.localeCompare(y.n))}
+const $=id=>document.getElementById(id);
+const g=$("guests"),loc=$("loc"),grid=$("grid");
+const fmt=n=>"S$"+n.toLocaleString("en-SG");
+let pick=null;
+
+function render(){
+  const [lo,hi]=range();const need=lo+"–"+hi;g.textContent=idx<0?"0":need;$("note").hidden=idx>=0;$("minus").disabled=idx<0;$("plus").disabled=idx>=MAXI;
+  const q=loc.value.trim().toLowerCase();
+  const list=VENUES.filter(v=>v.cap>=lo&&v.cap<=hi&&(!q||(v.n+" "+v.c+" "+v.a).toLowerCase().includes(q)))
+                   .sort((a,b)=>a.cap-b.cap);
+  $("count").innerHTML="<strong>"+list.length+"</strong> "+(list.length===1?"venue":"venues")+(idx<0?" (all sizes)":" seating "+need+" guests")+(q?" matching “"+loc.value.trim().replace(/</g,"&lt;")+"”":"");
+  grid.innerHTML="";
+  if(!list.length){
+    grid.innerHTML='<div class="empty"><strong>No venues match.</strong><br>Try fewer guests or a different location.</div>';
+    return;
+  }
+  list.forEach(v=>{
+    const el=document.createElement("article");el.className="card";
+    el.innerHTML='<div class="cap" style="background:'+v.h+'"><b>'+v.cap+'</b><span>guests max</span></div>'+
+      '<div class="body"><h3>'+esc(v.n)+'</h3><div class="meta">'+esc(v.a)+'</div>'+
+      '<div class="tags">'+v.t.map(x=>"<span>"+esc(x)+"</span>").join("")+'</div>'+
+      '<div class="foot"><span class="price">'+fmt(v.p)+' per hour</span><button class="btn" type="button">Reserve</button></div></div>';
+    el.querySelector("button").onclick=()=>open(v,need);
+    grid.appendChild(el);
+  });
+}
+
+const MAXI=9; /* last range is 451–500 */
+let idx=0;    /* -1 = filter at 0 (all venues), 0 = 0–50, 1 = 51–100 … */
+function range(){return idx<0?[0,Infinity]:[idx?idx*50+1:0,(idx+1)*50]}
+function step(d){idx=Math.min(MAXI,Math.max(-1,idx+d));render()}
+$("minus").onclick=()=>step(-1);
+$("plus").onclick=()=>step(1);
+["input","keyup","search","change"].forEach(ev=>loc.addEventListener(ev,render));
+
+const DN=["sun","mon","tue","wed","thu","fri","sat"];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+/* "Mon-Sat 9am-1pm; 2pm-6pm" -> {days:Set of 0-6, win:[[9,13],[14,18]]} */
+function slots(s){
+  const segs=String(s).split(";"),days=new Set(),win=[];
+  const m=segs[0].match(/^\s*(daily|[a-z]{3})(?:\s*-\s*([a-z]{3}))?/i);
+  const i=m?DN.indexOf(m[1].toLowerCase()):-1,j=m&&m[2]?DN.indexOf(m[2].toLowerCase()):i;
+  if(!m||(i<0&&m[1].toLowerCase()!=="daily")||j<0)for(let k=0;k<7;k++)days.add(k);
+  else if(m[1].toLowerCase()==="daily")for(let k=0;k<7;k++)days.add(k);
+  else for(let k=i;;k=(k+1)%7){days.add(k);if(k===j)break}
+  const hr=(n,ap)=>(parseInt(n,10)%12)+(ap.toLowerCase()==="pm"?12:0);
+  segs.forEach(g=>{const w=g.match(/(\d{1,2})\s*(am|pm)\s*-\s*(\d{1,2})\s*(am|pm)/i);if(w)win.push([hr(w[1],w[2]),hr(w[3],w[4])||24])});
+  return{days,win};
+}
+function checkDate(){
+  const el=$("date");if(pick)pick.bad=false;$("derr").textContent="";
+  if(!pick||!pick.s||!el.value)return;
+  if(!pick.s.days.has(new Date(el.value+"T00:00").getDay())){pick.bad=true;$("derr").textContent="Slot not available for this day"}
+}
+const DF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function setDay(k){
+  const el=$("date");
+  for(let i=1;i<=7;i++){const x=new Date();x.setDate(x.getDate()+i);if(x.getDay()===k){el.value=ymd(x);break}}
+  checkDate();
+}
+$("day").addEventListener("change",()=>setDay(+$("day").value));
+$("date").addEventListener("change",()=>{
+  const el=$("date");
+  if(el.value){const k=new Date(el.value+"T00:00").getDay();if(pick&&pick.s&&pick.s.days.has(k))$("day").value=k}
+  checkDate();
+});
+const dlg=$("dlg");
+function open(v,need){
+  pick={v,need};
+  $("dt").textContent="Reserve "+v.n;
+  $("dsub").textContent=v.a+" · up to "+v.cap+" guests";
+  pick.s=slots(v.t[0]);
+  $("dslot").textContent="Available: "+v.t[0]+" · "+fmt(v.p)+" per hour";
+  const tm=$("time");tm.innerHTML="";
+  const L=h=>(h%12||12)+(h%24<12?"am":"pm");pick.s.win.forEach(([a,b])=>{const o=document.createElement("option");o.value=o.textContent=L(a)+" – "+L(b);tm.appendChild(o)});
+  $("bookform").hidden=false;$("ok").hidden=true;
+  const dn=$("day");dn.innerHTML="";
+  [1,2,3,4,5,6,0].filter(k=>pick.s.days.has(k)).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=DF[k];dn.appendChild(o)});
+  const el=$("date");el.min=ymd(new Date());el.value="";
+  for(let i=1;i<=7;i++){const x=new Date();x.setDate(x.getDate()+i);if(pick.s.days.has(x.getDay())){dn.value=x.getDay();el.value=ymd(x);break}}
+  checkDate();
+  dlg.showModal();
+}
+$("cancel").onclick=()=>dlg.close();
+$("done").onclick=()=>dlg.close();
+$("bookform").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(pick.bad||!$("bookform").reportValidity())return;
+  $("okmsg").textContent=pick.v.n+" is reserved on "+$("day").selectedOptions[0].textContent+" "+$("date").value+", "+$("time").selectedOptions[0].textContent+". A confirmation will go to "+$("email").value+".";
+  $("bookform").hidden=true;$("ok").hidden=false;
+});
+VENUES=parse($("csv").textContent);
+$("src").textContent=VENUES.length+" venue listings loaded from vendors.csv";
+render();
+</script>
+</body>
+</html>
