@@ -69,24 +69,46 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem 2.5rem;font-size:.
 <body>
 <header class="hero">
   <span class="brand">Book<b>me</b></span>
-  <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a banquet hall with round tables set under strung lights">
+  <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a function hall with a stage, chandeliers and round tables set for a banquet">
     <defs>
-      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb8f5"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
-      <radialGradient id="glow"><stop offset="0" stop-color="#fff7c2" stop-opacity=".95"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e0"/><stop offset="1" stop-color="#ffdca0"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecbd80"/><stop offset="1" stop-color="#c98c4b"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient>
+      <path id="curt" d="M0 0H112V243Q84 262 56 243Q28 262 0 243Z"/>
+      <g id="ch">
+        <path d="M0 0V48" stroke="#c9a04a" stroke-width="3"/>
+        <circle cy="72" r="72" fill="url(#glow)"/>
+        <path d="M-48 62H48L32 84H-32Z" fill="#e8b84a"/><path d="M-32 84H32L17 104H-17Z" fill="#d9a232"/>
+        <g fill="#fff6c8"><circle cx="-42" cy="55" r="6"/><circle cx="-21" cy="55" r="6"/><circle cx="0" cy="55" r="6"/><circle cx="21" cy="55" r="6"/><circle cx="42" cy="55" r="6"/></g>
+      </g>
+      <g id="tb">
+        <g fill="#d9922e"><circle cx="-88" cy="-6" r="13"/><circle cx="88" cy="-6" r="13"/><circle cx="-50" cy="-30" r="13"/><circle cx="50" cy="-30" r="13"/></g>
+        <ellipse rx="102" ry="27" fill="#fff" stroke="#e5d3a8" stroke-width="3"/>
+        <g fill="#e5d3a8"><circle cx="-58" cy="2" r="6"/><circle cx="58" cy="2" r="6"/><circle cx="-30" cy="12" r="6"/><circle cx="30" cy="12" r="6"/></g>
+        <rect x="-3" y="-30" width="6" height="22" fill="#3f9d5f"/><circle cy="-34" r="9" fill="#e11d48"/><circle cx="-9" cy="-30" r="6" fill="#f59e0b"/><circle cx="9" cy="-30" r="6" fill="#f472b6"/>
+      </g>
     </defs>
     <rect width="1200" height="380" fill="url(#wall)"/>
-    <rect y="270" width="1200" height="110" fill="#6fcf97"/>
-    <g fill="#ffffff" opacity=".4"><rect x="90" y="40" width="120" height="190" rx="60"/><rect x="330" y="40" width="120" height="190" rx="60"/><rect x="570" y="40" width="120" height="190" rx="60"/><rect x="810" y="40" width="120" height="190" rx="60"/><rect x="1050" y="40" width="120" height="190" rx="60"/></g>
-    <path d="M-20 40 Q150 110 300 50 T600 55 T900 50 T1220 45" fill="none" stroke="#8b5e34" stroke-width="2"/>
-    <g fill="#ff8a3d">
-      <circle cx="40" cy="64" r="7"/><circle cx="130" cy="86" r="7"/><circle cx="220" cy="92" r="7"/><circle cx="310" cy="64" r="7"/><circle cx="400" cy="52" r="7"/><circle cx="490" cy="70" r="7"/><circle cx="580" cy="76" r="7"/><circle cx="670" cy="68" r="7"/><circle cx="760" cy="56" r="7"/><circle cx="850" cy="66" r="7"/><circle cx="940" cy="72" r="7"/><circle cx="1030" cy="62" r="7"/><circle cx="1120" cy="52" r="7"/>
-    </g>
-    <g fill="url(#glow)"><circle cx="220" cy="92" r="46"/><circle cx="580" cy="76" r="46"/><circle cx="940" cy="72" r="46"/><circle cx="400" cy="52" r="38"/><circle cx="760" cy="56" r="38"/></g>
-    <g>
-      <g transform="translate(200 300)"><ellipse rx="110" ry="26" fill="#f6efe0"/><ellipse rx="110" ry="26" fill="none" stroke="#c9b98f" stroke-width="3"/><circle cx="-60" cy="-4" r="9" fill="#fca311"/><circle cx="0" cy="6" r="9" fill="#fca311"/><circle cx="60" cy="-4" r="9" fill="#fca311"/><rect x="-5" y="-26" width="10" height="20" fill="#e2d6b4"/><circle cy="-30" r="5" fill="#ffd27a"/></g>
-      <g transform="translate(600 318)"><ellipse rx="140" ry="32" fill="#f6efe0"/><ellipse rx="140" ry="32" fill="none" stroke="#c9b98f" stroke-width="3"/><circle cx="-80" cy="-6" r="10" fill="#0f766e"/><circle cx="-26" cy="8" r="10" fill="#0f766e"/><circle cx="30" cy="8" r="10" fill="#0f766e"/><circle cx="84" cy="-6" r="10" fill="#0f766e"/><rect x="-5" y="-32" width="10" height="24" fill="#e2d6b4"/><circle cy="-37" r="6" fill="#ffd27a"/></g>
-      <g transform="translate(1000 300)"><ellipse rx="110" ry="26" fill="#f6efe0"/><ellipse rx="110" ry="26" fill="none" stroke="#c9b98f" stroke-width="3"/><circle cx="-60" cy="-4" r="9" fill="#fca311"/><circle cx="0" cy="6" r="9" fill="#fca311"/><circle cx="60" cy="-4" r="9" fill="#fca311"/><rect x="-5" y="-26" width="10" height="20" fill="#e2d6b4"/><circle cy="-30" r="5" fill="#ffd27a"/></g>
-    </g>
+    <rect y="28" width="1200" height="10" fill="#f3d9a4"/>
+    <g fill="#fbe9bf" stroke="#e5c783" stroke-width="2"><rect x="190" y="38" width="26" height="212"/><rect x="984" y="38" width="26" height="212"/><rect x="318" y="38" width="26" height="212"/><rect x="856" y="38" width="26" height="212"/></g>
+    <use href="#curt" fill="#c2415d"/>
+    <use href="#curt" fill="#c2415d" transform="translate(1200 0) scale(-1 1)"/>
+    <g stroke="#a3304a" stroke-width="3" opacity=".6"><path d="M30 0V240M60 0V250M90 0V240M1110 0V240M1140 0V250M1170 0V240"/></g>
+    <rect x="430" y="88" width="340" height="132" rx="6" fill="#fff" stroke="#d9922e" stroke-width="4"/>
+    <rect x="446" y="104" width="308" height="100" rx="4" fill="#ffe9b0"/>
+    <circle cx="600" cy="150" r="30" fill="#c2415d"/><circle cx="600" cy="150" r="17" fill="#fff"/>
+    <rect x="575" y="186" width="50" height="38" rx="3" fill="#8b5e34"/>
+    <g fill="#3f9d5f"><circle cx="412" cy="206" r="17"/><circle cx="788" cy="206" r="17"/><circle cx="400" cy="214" r="12"/><circle cx="800" cy="214" r="12"/></g>
+    <rect x="395" y="222" width="410" height="12" fill="#d9922e"/>
+    <rect x="395" y="234" width="410" height="20" fill="#a3304a"/>
+    <rect y="250" width="1200" height="130" fill="url(#floor)"/>
+    <g stroke="#b97d3f" stroke-width="2" opacity=".45"><path d="M0 284H1200M0 322H1200M0 362H1200"/></g>
+    <use href="#ch" x="270"/><use href="#ch" x="600"/><use href="#ch" x="930"/>
+    <use href="#tb" transform="translate(330 284) scale(.7)"/>
+    <use href="#tb" transform="translate(870 284) scale(.7)"/>
+    <use href="#tb" transform="translate(140 330)"/>
+    <use href="#tb" transform="translate(1060 330)"/>
+    <use href="#tb" transform="translate(600 350) scale(.85)"/>
   </svg>
   <div class="copy">
     <h1>Find a venue that fits your whole group</h1>
@@ -100,7 +122,7 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem 2.5rem;font-size:.
       <span class="lbl" id="gl">Number of guests</span>
       <div class="stepper" role="group" aria-labelledby="gl">
         <button type="button" id="minus" aria-label="Fewer guests">−</button>
-        <output id="guests" aria-labelledby="gl">0–50</output>
+        <output id="guests" aria-labelledby="gl">1–51</output>
         <button type="button" id="plus" aria-label="More guests">+</button>
       </div>
       <div class="note" id="note" role="status" hidden>All available venues will be displayed</div>
@@ -240,7 +262,7 @@ const fmt=n=>"S$"+n.toLocaleString("en-SG");
 let pick=null;
 
 function render(){
-  const [lo,hi]=range();const need=lo+"–"+hi;g.textContent=idx<0?"0":need;$("note").hidden=idx>=0;$("minus").disabled=idx<0;$("plus").disabled=idx>=MAXI;
+  const [lo,hi]=range();const need=lo+"–"+hi;g.textContent=idx<0?"All":need;$("note").hidden=idx>=0;$("minus").disabled=idx<0;$("plus").disabled=idx>=MAXI;
   const q=loc.value.trim().toLowerCase();
   const list=VENUES.filter(v=>v.cap>=lo&&v.cap<=hi&&(!q||(v.n+" "+v.c+" "+v.a).toLowerCase().includes(q)))
                    .sort((a,b)=>a.cap-b.cap);
@@ -262,8 +284,8 @@ function render(){
 }
 
 const MAXI=9; /* last range is 451–500 */
-let idx=0;    /* -1 = filter at 0 (all venues), 0 = 0–50, 1 = 51–100 … */
-function range(){return idx<0?[0,Infinity]:[idx?idx*50+1:0,(idx+1)*50]}
+let idx=0;    /* -1 = All venues, 0 = 1–51, 1 = 51–101 … last = 451–500 */
+function range(){return idx<0?[0,Infinity]:[idx*50+1,Math.min(idx*50+51,500)]}
 function step(d){idx=Math.min(MAXI,Math.max(-1,idx+d));render()}
 $("minus").onclick=()=>step(-1);
 $("plus").onclick=()=>step(1);
